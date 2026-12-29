@@ -861,12 +861,12 @@ def test_backend_path_symlink_outside_source_tree(tmp_path: pathlib.Path) -> Non
     source = tmp_path / 'project'
     source.mkdir()
     (source / 'pyproject.toml').write_text(
-        textwrap.dedent('''\
+        textwrap.dedent("""\
             [build-system]
             requires = []
             build-backend = "backend"
             backend-path = ["vendored"]
-        '''),
+        """),
         encoding='utf-8',
     )
     (source / 'vendored').symlink_to(outside, target_is_directory=True)
